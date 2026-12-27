@@ -16,14 +16,14 @@ jobs:
       actions_any_changed: ${{ steps.files.outputs.actions_any_changed }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5.0.0
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
 
       - name: Run changes
         id: files
-        uses: tj-actions/changed-files@v46.0.5
+        uses: tj-actions/changed-files@v47.0.6
         with:
           files_yaml: |
             go:
@@ -42,11 +42,11 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5.0.0
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - uses: aquaproj/aqua-installer@v4.0.2
+      - uses: aquaproj/aqua-installer@v4.2.1
         with:
           aqua_version: v2.53.9
 
@@ -65,12 +65,12 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5.0.0
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Install Go
-        uses: actions/setup-go@v5.5.0
+        uses: actions/setup-go@v7.1.0
         with:
           go-version-file: go.mod
 
